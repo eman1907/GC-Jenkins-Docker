@@ -1,0 +1,17 @@
+name: conversor-test
+
+services:
+  test:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: conversor-test
+    user: "1000:1000"
+    working_dir: ${WORKSPACE}
+    environment:
+      MAVEN_CONFIG: /var/jenkins_home/.m2
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    command: mvn -B -Duser.home=/var/jenkins_home test
+
+volumes:
+  jenkins_home:
+    external: true

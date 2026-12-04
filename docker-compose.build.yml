@@ -1,0 +1,17 @@
+name: conversor-build
+
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: conversor-build
+    user: "1000:1000"
+    working_dir: ${WORKSPACE}
+    environment:
+      MAVEN_CONFIG: /var/jenkins_home/.m2
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    command: mvn -B -Duser.home=/var/jenkins_home clean package -DskipTests
+
+volumes:
+  jenkins_home:
+    external: true
